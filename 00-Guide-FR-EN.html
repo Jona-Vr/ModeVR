@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>ModeVR · Guide FR / EN · PCVRStability</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:5rem}body{margin:0;background:#101a2b;color:#e3edf8;font:17px/1.58 "Segoe UI",sans-serif}main,nav{max-width:950px;margin:auto;padding:0 30px}
+header{background:#101a2b;position:sticky;top:0;border-bottom:1px solid #334661}
+nav{display:flex;align-items:center;gap:18px;min-height:60px;font-size:.95rem}nav strong{margin-right:auto;letter-spacing:.02em} nav strong:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#76e8d1;margin-right:10px}
+main{padding-bottom:6rem}a{color:#76e8d1;text-underline-offset:.2em}h1,h2,h3{line-height:1.2;color:#fff;letter-spacing:-.02em}h1{font-size:clamp(2rem,4vw,3rem);margin:35px 0 16px}h2{font-size:1.55rem;margin-top:2.1rem}h3{margin-top:1.6rem;color:#76e8d1}code{color:#aff2e4;background:#203653;border-radius:.28em;padding:2px 6px;font-size:.9em;overflow-wrap:anywhere}ul,ol{padding-left:1.4rem}li{margin:12px 0;padding-left:.5em}li::marker{font-weight:bold;color:#76e8d1}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:.75rem;text-align:left;vertical-align:top;border-bottom:1px solid #324861}th{background:#203653}td:first-child{font-weight:600;color:#b5eee5;min-width:9rem}hr{border:0;border-top:2px solid #486582;margin:60px 0 28px}.wrap{overflow-x:auto}.tag{display:inline-block;letter-spacing:.09em;font-size:.76rem;color:#76e8d1;font-weight:700}
+@media(max-width:600px){main,nav{padding-left:16px;padding-right:16px}body{font-size:16px}nav{gap:12px}nav .tag{display:none}table{font-size:.83rem}td:first-child{min-width:5rem}td,th{padding:.5rem}}
+@media print{body,main,td,th,code,h1,h2,h3,a,strong,td:first-child{background:white;color:black}header{display:none}hr{break-after:page}tr,li{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head>
+<body id="top"><header><nav><strong>ModeVR <span class="tag"> &nbsp; BETA 1</span></strong><a href="#top">Français</a><a href="#english-guide">English</a></nav></header><main><h1 id="modevr-1.0-beta-1-beta-1">ModeVR · 1.0 bêta 1 / beta 1</h1>
+<p><strong>Half-Life: Alyx · Quest 3 · Windows 11 x64</strong><br />
+Français ci-dessous. <a href="#english-guide">English guide</a>.</p>
+<p>Un profil temporaire pour les personnes dont le jeu devient soudainement saccadé ou se fige après quelques minutes. Il réduit la charge de rendu, prépare la liaison au casque et restaure les paramètres à la sortie. C’est une initiative communautaire indépendante de Valve, Meta, NVIDIA et MSI. Aucun fichier du jeu, pilote ou logiciel MSI n’est fourni.</p>
+<h2 id="avant-de-lancer">Avant de lancer</h2>
+<ul>
+<li><strong>Prévoir</strong> un PC sous Windows 11 x64, <a href="https://www.python.org/downloads/windows/">Python pour Windows</a> 3.11 ou supérieur en 64 bits avec <code>py.exe</code>, <code>pythonw.exe</code> et Tk, Steam, SteamVR, Half-Life: Alyx et un Quest 3. Aucun paquet Python supplémentaire. Versions essayées sur le PC de référence avec Python 3.14.3.</li>
+<li><strong>Initialiser</strong> SteamVR et Alyx au moins une fois, puis les fermer. Utiliser une bibliothèque Steam sur un disque local et un compte Windows standard, sans lancer les scripts comme administrateur.</li>
+<li><strong>Quest Link USB</strong> est le mode de référence. Installer et configurer le logiciel Meta sur le PC, vérifier le câble et régler le casque à 72 Hz pour reproduire l’essai. La fréquence reste un réglage manuel. Le lanceur attend le client Meta à son emplacement habituel dans Program Files.</li>
+<li><strong>Steam Link Wi-Fi</strong> est une variante expérimentale. Utiliser l’application Steam Link du casque sur le même réseau que Steam. Garder Quest Link déconnecté. Cette variante laisse les réglages Meta intacts. Le contrôle des fichiers a été testé, la partie Wi-Fi reste à valider.</li>
+<li><strong>Préparer le PC</strong> sur secteur, sur une surface dure et ventilée. Sauvegarder le travail et copier les fichiers de configuration si nécessaire. Si le PC chauffe anormalement hors jeu, s’éteint ou émet un bruit mécanique, arrêter les essais et contrôler le refroidissement. Voir <a href="https://www.msi.com/support/technical_details/NB_Overheating">les recommandations de MSI</a>.</li>
+</ul>
+<h2 id="premier-essai-en-quatre-etapes">Premier essai en quatre étapes</h2>
+<ol>
+<li>Extraire <strong>tout</strong> le ZIP dans un dossier local court et accessible en écriture. Conserver les fichiers ensemble. Lire le code avant exécution. Ne jamais désactiver les protections de Windows pour lancer ce programme.</li>
+<li>Fermer Alyx et SteamVR. Déconnecter Quest Link. Lancer <strong>Verifier-Check.cmd</strong>. Le contrôle USB ne lance aucun jeu et ne modifie aucun réglage. Une ligne « MSI Cooler Boost N/A » indique seulement que cette option est indisponible. Pour le Wi-Fi, utiliser le contrôle intégré du menu.</li>
+<li>Ouvrir <strong>ModeVR.cmd</strong>, choisir la liaison et cliquer sur <strong>Activer</strong>. Pour un premier essai, laisser les options décochées. Le menu se ferme pendant la préparation. Attendre l’invite avant de connecter le casque. En USB, activer Quest Link, garder le casque sur la tête et attendre SteamVR. En Wi-Fi, ouvrir Steam Link dans le casque. Lancer Alyx soi-même une fois SteamVR prêt.</li>
+<li>Quitter Alyx <strong>puis SteamVR</strong>. Le retour automatique intervient après environ 90 s sans processus VR. Pour annuler, utiliser <strong>Retour-Restore.cmd</strong> ou <strong>Restaurer</strong> dans le menu. Le profil attend la fermeture d’Alyx pour rétablir son fichier vidéo. Ne pas déplacer ni supprimer le dossier pendant la session.</li>
+</ol>
+<h2 id="modifications-et-limites">Modifications et limites</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Effet attendu</th>
+<th>Contrepartie possible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profil de base</td>
+<td>Plafond de 75 % pour la résolution SteamVR du jeu. SteamVR Home désactivé pendant la session.</td>
+<td>Netteté réduite. Une résolution déjà inférieure est conservée.</td>
+</tr>
+<tr>
+<td>Vidéo d’Alyx</td>
+<td>Jusqu’à 15 options existantes allégées, dont textures plafonnées à 2 048 px, ombres, particules, effets et brouillard.</td>
+<td>Textures et effets moins détaillés. Le nombre de modifications dépend du fichier initial.</td>
+</tr>
+<tr>
+<td>Quest Link USB</td>
+<td>Demande une largeur d’encodage maximale de 3 456 px avant connexion.</td>
+<td>La valeur effective dépend du logiciel Meta. Elle peut nécessiter une nouvelle connexion.</td>
+</tr>
+<tr>
+<td>Alimentation, facultatif</td>
+<td>Copie temporaire du profil Haute performance, minimum processeur de 5 % et plafond de 3,6 GHz sur secteur.</td>
+<td>Consommation, chaleur ou performances différentes. Certains PC ne proposent pas ce profil ou ignorent les limites.</td>
+</tr>
+<tr>
+<td>Notifications, facultatif</td>
+<td>Demande le mode silencieux et la coupure globale des notifications Windows.</td>
+<td>Des alertes peuvent être manquées. Un refus de Windows n’annule pas la préparation VR.</td>
+</tr>
+<tr>
+<td>Captures, facultatif</td>
+<td>Active le mode Jeu Windows et réduit les captures. Si disponible, demande aussi la pause des temps forts, du replay et des statistiques NVIDIA hors enregistrement.</td>
+<td>Clips automatiques indisponibles. L’intégration dépend de la version de NVIDIA App.</td>
+</tr>
+<tr>
+<td>OneDrive et Overwolf, facultatifs</td>
+<td>Demande une fermeture normale et réagit aux nouvelles fenêtres reconnues. Tente de relancer les applications initialement présentes.</td>
+<td>Terminer la synchronisation manuellement avant de cocher OneDrive. Une application sans fenêtre peut rester active.</td>
+</tr>
+<tr>
+<td>Android Studio, facultatif</td>
+<td>Tente de bloquer les nouveaux lancements depuis le chemin standard pendant la session.</td>
+<td>L’application peut temporairement refuser de démarrer. Les fenêtres déjà ouvertes sont préservées.</td>
+</tr>
+<tr>
+<td>Cooler Boost, facultatif</td>
+<td>Voir ci-dessous.</td>
+<td>Ventilation nettement plus bruyante.</td>
+</tr>
+</tbody>
+</table></div>
+<p>La version communautaire laisse les navigateurs, les émulateurs et les outils de compilation ouverts. Elle ne modifie ni le BIOS, ni les pilotes, ni les protections thermiques, ni l’antivirus. Elle n’installe aucun service ni tâche planifiée. Les choix facultatifs sont remis à zéro à chaque ouverture.</p>
+<h3 id="cas-particulier-de-cooler-boost">Cas particulier de Cooler Boost</h3>
+<p>L’option automatique cible uniquement le <strong>MSI Sword 16 HX B14VGKG</strong> et les cinq modules MSI Center dont les empreintes correspondent au code. Version de référence de MSI Center 2.0.77.0. Si l’option est grisée, ne pas forcer son activation ou remplacer les empreintes. Utiliser les commandes du fabricant si elles sont prises en charge.</p>
+<p>Le bouton <strong>Test ventilation</strong> effectue un essai hors VR. Le compilateur .NET Framework x86 de Windows doit être présent. Le programme construit localement <code>ModeVR.CoolerBoost.exe</code> à partir de <code>CoolerBoost.cs</code> dans un dossier temporaire sous <code>%LOCALAPPDATA%\ModeVR-Community</code>. Cet auxiliaire non signé utilise une interface interne de MSI et nécessite une confirmation Windows. Aucun programme MSI n’est redistribué. Ne donner l’autorisation que si l’on a vérifié la source et le programme demandé. Le refus laisse le profil VR continuer sans cette commande.</p>
+<p>Si Cooler Boost était actif, il reste actif. S’il a été activé par le profil, l’auxiliaire demande sa désactivation au retour. En cas d’arrêt brutal ou de message d’erreur, vérifier l’état dans MSI Center. Ne pas changer de scénario MSI pendant l’essai. Un réglage manuel reste à rétablir manuellement.</p>
+<h2 id="retour-diagnostic-et-confidentialite">Retour, diagnostic et confidentialité</h2>
+<ul>
+<li>Les valeurs précédentes sont consignées localement avant modification. Le profil écrit une entrée de reprise unique <code>ModeVRCommunity_Retour</code> dans le dossier RunOnce du registre de l’utilisateur. Elle est retirée au retour normal. En cas d’interruption, conserver le dossier et lancer <strong>Retour-Restore.cmd</strong> après avoir fermé la VR. Si nécessaire, refaire cette opération après reconnexion à Windows. Vérifier la ventilation séparément.</li>
+<li>Les données sont dans <code>%LOCALAPPDATA%\ModeVR-Community</code>. <code>session.json</code> indique une session ou une restauration en attente. En cas d’échec, conserver ce fichier et consulter <code>mode-vr.log</code>. Les copies <code>steamvr-avant.vrsettings</code> et <code>alyx-video-avant.txt</code>, lorsqu’elles existent, concernent la préparation la plus récente. Vérifier les dates avant toute restauration manuelle pour ne pas effacer d’autres changements.</li>
+<li>Aucune mesure périodique du matériel pendant la partie. Le profil attend les événements Windows. Il lit les compteurs NVIDIA avant et après si disponibles, puis les journaux locaux de SteamVR et éventuellement de Meta. Après un retour automatique, consulter <code>Derniere-session-VR.txt</code> si la session a duré assez longtemps. Le retour manuel ne crée pas ce bilan. Les journaux du profil sont en français.</li>
+<li>Le programme n’envoie pas de rapport au développeur. Steam, Meta et les autres applications gardent leurs propres connexions. Ne pas publier de journal brut, nom de compte, chemin personnel, numéro de série ou sauvegarde. Partager uniquement des mesures anonymisées.</li>
+<li>Pour retirer le profil, fermer la VR, restaurer, vérifier que <code>session.json</code> a disparu, puis retirer le dossier extrait et, si souhaité, les rapports locaux. Aucun désinstalleur requis.</li>
+</ul>
+<h2 id="ce-qui-a-ete-essaye">Ce qui a été essayé</h2>
+<p>Le profil d’origine a permis une partie déclarée fluide d’environ 26 minutes avec sortie normale sur un MSI Sword 16 HX B14VGKG, i7-14700HX, RTX 4070 Laptop, 32 Go, Windows 11 et Quest 3 en USB à 72 Hz. Meta a rapporté 3 456 px. Cooler Boost était actif et le retour au mode normal a été enregistré. Une partie antérieure avait subi un gel après environ trois minutes avec le profil inactif. Plusieurs paramètres ont changé. Ce retour individuel ne permet ni d’isoler la cause ni de garantir une stabilité durable.</p>
+<p>La version communautaire est une adaptation bêta. Les options, le lanceur et la compilation locale de la ventilation diffèrent de l’installation d’origine. Les tests hors jeu ne remplacent pas une partie sur d’autres PC. Pour reproduire les tests dans le dossier extrait, utiliser <code>py -3 -B -m unittest -q test_mode_vr</code>. Les tests simulent les changements matériels et utilisent des fichiers temporaires.</p>
+<hr />
+<section lang="en"><h1 id="english-guide">English guide</h1>
+<p><strong>ModeVR is an independent, reversible Windows profile for Half-Life: Alyx.</strong> It reduces rendering load and prepares the headset connection before starting SteamVR. This community beta is unaffiliated with Valve, Meta, MSI or NVIDIA. It contains no game files, drivers or vendor libraries.</p>
+<h2 id="requirements-and-first-run">Requirements and first run</h2>
+<ol>
+<li>Use Windows 11 x64, <a href="https://www.python.org/downloads/windows/">64-bit Python 3.11 or newer</a> with <code>py.exe</code>, <code>pythonw.exe</code> and Tk, Steam, SteamVR, Half-Life: Alyx and a Quest 3. Python 3.14.3 was used on the reference PC. No third-party Python packages are needed. Start SteamVR and Alyx once so the configuration files exist. Use a local Steam library.</li>
+<li>Set up Meta Quest Link on the PC in its standard location. The reference setup used USB and 72 Hz. Set refresh rate manually. For the experimental Wi-Fi path, use the Steam Link app on the headset on the same network as Steam. Leave Quest Link disconnected. Only file detection has been checked for this path.</li>
+<li>Use AC power and a hard, ventilated surface. If the laptop runs unusually hot at idle, shuts down or makes mechanical noises, stop and check its cooling. See <a href="https://www.msi.com/support/technical_details/NB_Overheating">MSI’s cooling guidance</a>. Save your work and back up your settings. Close Alyx and SteamVR, then disconnect Quest Link.</li>
+<li>Extract <strong>all</strong> files together to a short, writable local path. Review the source. Keep Windows protections enabled. Run as a normal user. <strong>Verifier-Check.cmd</strong> checks USB prerequisites without launching the game or changing settings. “MSI Cooler Boost N/A” only refers to optional fan control. Wi-Fi prerequisites are checked in the launcher.</li>
+<li>Open <strong>ModeVR.cmd</strong>, select English, choose the connection and click <strong>Start</strong>. Leave optional features off for a first run. The menu closes. Wait for the prompt before enabling Quest Link and wearing the headset. SteamVR starts when the video is moving. For Wi-Fi, open Steam Link on the headset instead. Launch Alyx yourself once SteamVR is ready.</li>
+<li>Close Alyx and SteamVR. Automatic restoration follows approximately 90 seconds after VR processes stop. To cancel or recover, use <strong>Retour-Restore.cmd</strong> or <strong>Restore</strong> in the menu. The video file is restored once Alyx exits. Keep the extracted folder in place until restoration finishes.</li>
+</ol>
+<h2 id="changes-and-trade-offs">Changes and trade-offs</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Behaviour and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base profile</td>
+<td>Caps Alyx SteamVR resolution at 75%, keeps a lower value and disables SteamVR Home during the session. Up to 15 existing video settings are reduced, including a 2,048 px texture cap, shadows, fog and particles. Image sharpness and detail may decrease.</td>
+</tr>
+<tr>
+<td>USB</td>
+<td>Requests up to 3,456 px encoding width before connection. Meta may use another width. The Steam Link path leaves Meta settings alone.</td>
+</tr>
+<tr>
+<td>Optional AC power plan</td>
+<td>Duplicates High performance, requests a 5% CPU minimum and a 3.6 GHz AC ceiling. Power draw, heat and performance may change. Some PCs ignore or lack these settings.</td>
+</tr>
+<tr>
+<td>Optional notifications</td>
+<td>Requests Do Not Disturb and turns off Windows notifications. Alerts may be missed. Failure of either control does not cancel VR setup.</td>
+</tr>
+<tr>
+<td>Optional capture changes</td>
+<td>Enables Windows Game Mode, pauses Windows game capture and tries to pause NVIDIA highlights, replay and statistics when no recording is active. Availability depends on NVIDIA App. Automatic clips may be missed.</td>
+</tr>
+<tr>
+<td>Optional OneDrive and Overwolf</td>
+<td>Requests graceful exit, responds to newly opened matching windows and attempts to relaunch previously running apps. Finish syncing manually first. Background processes without a window may remain.</td>
+</tr>
+<tr>
+<td>Optional Android Studio</td>
+<td>Tries to block new launches at the standard install path until the session ends. Open projects stay open.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Browsers, emulators and build tools are left alone. All optional settings are unchecked on each launch. The profile does not change firmware, drivers, thermal protection or antivirus settings. It installs no service or scheduled task.</p>
+<h3 id="optional-msi-fan-control">Optional MSI fan control</h3>
+<p>Only the <strong>MSI Sword 16 HX B14VGKG</strong> with the five matching MSI Center module hashes is eligible. Reference MSI Center version 2.0.77.0. A grey option means unavailable. Do not bypass these checks. Use the manufacturer’s controls if supported. <strong>Fan test</strong> runs a brief check outside VR.</p>
+<p>The Windows x86 .NET Framework compiler builds the unsigned <code>ModeVR.CoolerBoost.exe</code> locally from <code>CoolerBoost.cs</code> in a temporary directory under <code>%LOCALAPPDATA%\ModeVR-Community</code>. Only this helper asks for administrator approval. Review the source and verify the prompt first. This relies on an internal MSI interface. A vendor update may disable compatibility. Declining lets VR continue without automatic fan control.</p>
+<p>Fans become louder. If boost was already enabled, it stays on. Otherwise the helper requests it off at the end. Avoid changing MSI scenarios while testing. Check MSI Center after an interruption or a failed restoration. Undo manual fan changes manually.</p>
+<h2 id="recovery-privacy-and-evidence">Recovery, privacy and evidence</h2>
+<p>Original settings are recorded locally before changes. A per-user RunOnce entry named <code>ModeVRCommunity_Retour</code> requests recovery at next sign-in if interrupted. It is removed on normal return. After a failure, close VR, keep the files and run <strong>Retour-Restore.cmd</strong>. Retry after signing in again if needed. Check fans separately.</p>
+<p>In <code>%LOCALAPPDATA%\ModeVR-Community</code>, keep <code>session.json</code> until recovery is complete. Read <code>mode-vr.log</code> if needed. When available, <code>steamvr-avant.vrsettings</code> and <code>alyx-video-avant.txt</code> are recent pre-change copies. Check dates before manual recovery to avoid overwriting later edits. After successful restoration and disappearance of <code>session.json</code>, the extracted folder and local reports can be removed.</p>
+<p>There is no periodic hardware polling during play. The profile waits on Windows events. It reads available NVIDIA counters before and after the session and existing SteamVR and Meta logs after an automatic return. Look for <code>Derniere-session-VR.txt</code> after a sufficiently long session. Manual restoration skips this report. Logs are in French. No report is sent to the developer. Steam and Meta retain their own network connections. Share anonymised data only. Keep raw logs, personal paths, serial numbers and saves private.</p>
+<p><strong>Reference experience</strong> — The original setup completed one user-reported smooth session of approximately 26 minutes with a normal exit. The system was an MSI Sword 16 HX B14VGKG, i7-14700HX, RTX 4070 Laptop, 32 GB RAM, Windows 11 and Quest 3 over USB at 72 Hz. Meta reported a 3,456 px width. Fan boost and restoration were confirmed. An earlier session had frozen after about three minutes while the profile was inactive. Several settings changed together. This does not isolate a cause or guarantee long-term stability.</p>
+<p>The community build has a new launcher, optional modules and local fan-helper compilation. It has been checked outside the game. A real community-build session on other hardware remains unverified. Run <code>py -3 -B -m unittest -q test_mode_vr</code> in the extracted folder to repeat the offline tests with simulated hardware changes and temporary files.</p>
+</section></main></body></html>
